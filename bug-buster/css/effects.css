@@ -1,0 +1,93 @@
+.combat-float {
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: var(--font-hud);
+    font-size: 0.82rem;
+    font-weight: 800;
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 20;
+    animation: floatText 0.65s ease-out forwards;
+}
+
+.combat-float.hit {
+    color: #ff4d6d;
+    text-shadow: 0 0 10px rgba(255, 0, 60, 0.9), 0 2px 4px #000;
+}
+
+.combat-float.penalty {
+    color: #38bdf8;
+    text-shadow: 0 0 10px rgba(0, 136, 255, 0.9), 0 2px 4px #000;
+}
+
+@keyframes floatText {
+    0% { opacity: 1; transform: translate(-50%, -25%) scale(0.9); }
+    100% { opacity: 0; transform: translate(-50%, -145%) scale(1.12); }
+}
+
+.spark {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 15;
+    animation: sparkFly 0.45s ease-out forwards;
+}
+
+@keyframes sparkFly {
+    0% { transform: translate(0, 0) scale(1); opacity: 1; }
+    100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+}
+
+.plus-reticle {
+    position: fixed;
+    width: 34px;
+    height: 34px;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    display: none;
+    transition: transform 0.05s ease-out;
+}
+
+.plus-reticle::before,
+.plus-reticle::after {
+    content: '';
+    position: absolute;
+    background: #ffffff;
+    box-shadow: 0 0 8px var(--neon-cyan), 0 0 2px #000000;
+    border-radius: 2px;
+}
+
+.plus-reticle::before {
+    top: 50%;
+    left: 3px;
+    right: 3px;
+    height: 2px;
+    transform: translateY(-50%);
+}
+
+.plus-reticle::after {
+    left: 50%;
+    top: 3px;
+    bottom: 3px;
+    width: 2px;
+    transform: translateX(-50%);
+}
+
+.plus-reticle.pulse {
+    transform: translate(-50%, -50%) scale(0.75);
+}
+
+@media (pointer: fine) {
+    * {
+        cursor: none !important;
+    }
+
+    .plus-reticle {
+        display: block;
+    }
+}

@@ -1,0 +1,199 @@
+.cyber-modal {
+    position: absolute;
+    inset: 0;
+    background: rgba(5, 9, 17, 0.94);
+    backdrop-filter: blur(8px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+    z-index: 40;
+    transition: opacity 0.22s ease;
+}
+
+.cyber-modal.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.modal-tag {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    color: var(--neon-cyan);
+    border: 1px solid rgba(0, 240, 255, 0.45);
+    background: rgba(0, 240, 255, 0.1);
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+}
+
+.modal-tag.warning {
+    color: var(--neon-amber);
+    border-color: rgba(255, 190, 11, 0.5);
+}
+
+.modal-tag.game-over-tag {
+    color: #ff4d6d;
+    border-color: rgba(255, 0, 60, 0.5);
+}
+
+.modal-title {
+    font-family: var(--font-hud);
+    font-size: clamp(1.8rem, 7vw, 2.4rem);
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    background: linear-gradient(135deg, #00f0ff 0%, #ffffff 50%, #ff003c 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 8px;
+}
+
+.modal-title.pause-title {
+    font-size: 2rem;
+}
+
+.modal-title.report-title {
+    font-size: 1.9rem;
+}
+
+.modal-desc {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    max-width: 340px;
+    line-height: 1.45;
+    margin-bottom: 18px;
+}
+
+.rank-title {
+    color: var(--neon-green);
+    margin-bottom: 14px;
+}
+
+.target-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    width: 100%;
+    max-width: 350px;
+    margin-bottom: 20px;
+}
+
+.target-card {
+    background: #0b1426;
+    border: 1px solid rgba(0, 240, 255, 0.25);
+    border-radius: 12px;
+    padding: 12px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.target-card.red-card {
+    border-color: rgba(255, 0, 60, 0.65);
+    box-shadow: 0 0 15px rgba(255, 0, 60, 0.2);
+}
+
+.target-card.blue-card {
+    border-color: rgba(0, 136, 255, 0.65);
+    box-shadow: 0 0 15px rgba(0, 136, 255, 0.2);
+}
+
+.target-card .t-name {
+    font-family: var(--font-hud);
+    font-size: 0.72rem;
+    font-weight: 800;
+}
+
+.target-card .red-name {
+    color: #ff4d6d;
+}
+
+.target-card .blue-name {
+    color: #38bdf8;
+}
+
+.target-card .t-sub {
+    font-size: 0.72rem;
+    color: var(--text-dim);
+}
+
+.arcade-btn {
+    background: linear-gradient(135deg, #0088ff 0%, #00f0ff 100%);
+    color: #030712;
+    border: none;
+    border-radius: 12px;
+    padding: 14px 28px;
+    font-family: var(--font-hud);
+    font-size: 0.92rem;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    box-shadow: 0 0 24px rgba(0, 240, 255, 0.45);
+    transition: transform 0.12s ease;
+}
+
+.arcade-btn:active {
+    transform: scale(0.96);
+}
+
+.arcade-btn.secondary {
+    background: rgba(0, 240, 255, 0.12);
+    color: var(--neon-cyan);
+    border: 1.5px solid rgba(0, 240, 255, 0.65);
+    box-shadow: 0 0 14px rgba(0, 240, 255, 0.2);
+}
+
+.modal-btn-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    max-width: 280px;
+}
+
+.report-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    width: 100%;
+    max-width: 350px;
+    margin-bottom: 18px;
+}
+
+.report-cell {
+    background: #0b1426;
+    border: 1px solid rgba(0, 240, 255, 0.28);
+    border-radius: 10px;
+    padding: 10px;
+}
+
+.report-cell .r-lbl {
+    font-size: 0.65rem;
+    color: var(--text-dim);
+}
+
+.report-cell .r-val {
+    font-family: var(--font-hud);
+    font-size: 1.2rem;
+    font-weight: 800;
+    margin-top: 2px;
+}
+
+.report-score {
+    color: var(--neon-cyan);
+}
+
+.report-combo {
+    color: var(--neon-amber);
+}
+
+.report-bugs {
+    color: #ff4d6d;
+}
+
+.report-files {
+    color: #38bdf8;
+}

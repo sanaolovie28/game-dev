@@ -3,7 +3,7 @@ import webview
 
 def main():
     base_dir = os.path.dirname(os.path.abspath(__file__))
-    html_path = os.path.join(base_dir, "bugbuster.html")
+    html_path = os.path.join(base_dir, "bug-buster", "index.html")
 
     webview.create_window(
         title="BUG BUSTER // DEBUG PROTOCOL",

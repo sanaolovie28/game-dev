@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#050911">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Bug Buster">
+    <title>BUG BUSTER</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/hud.css">
+    <link rel="stylesheet" href="css/grid.css">
+    <link rel="stylesheet" href="css/effects.css">
+    <link rel="stylesheet" href="css/modals.css">
+</head>
+<body>
+    <div class="arcade-app" id="arcadeApp">
+        <header class="protocol-header">
+            <div class="protocol-title">BUG BUSTER // DEBUG PROTOCOL</div>
+            <div class="header-btns">
+                <button class="cyber-chip-btn install-app-btn" id="installAppBtn" type="button">+ APP</button>
+                <button class="cyber-chip-btn pause-btn" id="pauseBtn" type="button">PAUSE</button>
+                <button class="cyber-chip-btn" id="sfxBtn" type="button">SFX:ON</button>
+            </div>
+        </header>
+
+        <section class="telemetry-panel">
+            <div class="telemetry-row">
+                <div class="metric-box">
+                    <span class="metric-label">SCORE</span>
+                    <span class="metric-val" id="scoreVal">0000</span>
+                </div>
+                <div class="metric-box high-score-metric">
+                    <span class="metric-label">HIGH SCORE</span>
+                    <span class="metric-val high-score-val" id="highScoreVal">0000</span>
+                </div>
+                <div class="metric-box integrity-metric">
+                    <span class="metric-label">INTEGRITY</span>
+                    <div class="integrity-bars" id="integrityBars">
+                        <span class="life-cell"></span>
+                        <span class="life-cell"></span>
+                        <span class="life-cell"></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <main class="server-room">
+            <div class="monitor-grid" id="monitorGrid"></div>
+
+            <div class="cyber-modal" id="startModal">
+                <div class="modal-tag">MOBILE ARCADE TERMINAL</div>
+                <h1 class="modal-title">BUG BUSTER</h1>
+                <p class="modal-desc">Purge red cyber-bugs to score. Every 1000 points speeds up the game. Miss a bug or tap a blue system file and lose integrity. The game ends when your integrity is depleted.</p>
+
+                <div class="target-cards">
+                    <div class="target-card red-card">
+                        <svg width="38" height="38" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                            <path d="M25 11L19 4M39 11L45 4" stroke="#ff4d6d" stroke-width="3" stroke-linecap="round"/>
+                            <path d="M18 26L7 19M15 37L5 37M18 48L7 55M46 26L57 19M49 37L59 37M46 48L57 55" stroke="#ff003c" stroke-width="3.5" stroke-linecap="round"/>
+                            <ellipse cx="32" cy="37" rx="14" ry="18" fill="#ff003c"/>
+                            <circle cx="32" cy="17" r="8" fill="#991b1b"/>
+                            <circle cx="29" cy="15" r="2.2" fill="#ffffff"/>
+                            <circle cx="35" cy="15" r="2.2" fill="#ffffff"/>
+                        </svg>
+                        <div class="t-name red-name">RED BUG</div>
+                        <div class="t-sub">Squash (+100 × Combo)</div>
+                    </div>
+
+                    <div class="target-card blue-card">
+                        <svg width="38" height="38" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                            <path d="M16 8H38L50 20V54C50 56.2 48.2 58 46 58H16C13.8 58 12 56.2 12 54V12C12 9.8 13.8 8 16 8Z" fill="#0088ff"/>
+                            <path d="M38 8V20H50L38 8Z" fill="#93c5fd"/>
+                            <rect x="20" y="30" width="22" height="4" rx="2" fill="#e0f2fe"/>
+                            <rect x="20" y="39" width="16" height="4" rx="2" fill="#bae6fd"/>
+                        </svg>
+                        <div class="t-name blue-name">BLUE FILE</div>
+                        <div class="t-sub">Do NOT tap (-1 Integrity)</div>
+                    </div>
+                </div>
+
+                <button class="arcade-btn" id="startBtn" type="button">INITIATE DEBUG</button>
+            </div>
+
+            <div class="cyber-modal hidden" id="pauseModal">
+                <div class="modal-tag warning">EXECUTION SUSPENDED</div>
+                <h2 class="modal-title pause-title">SYSTEM PAUSED</h2>
+                <p class="modal-desc">Game paused. Resume the protocol or return to the main terminal.</p>
+                <div class="modal-btn-group">
+                    <button class="arcade-btn" id="resumeBtn" type="button">RESUME PROTOCOL</button>
+                    <button class="arcade-btn secondary" id="pauseHomeBtn" type="button">BACK TO HOMEPAGE</button>
+                </div>
+            </div>
+
+            <div class="cyber-modal hidden" id="gameOverModal">
+                <div class="modal-tag game-over-tag" id="endReasonTag">PROTOCOL COMPLETE</div>
+                <h2 class="modal-title report-title">SYSTEM REPORT</h2>
+                <p class="modal-desc rank-title" id="rankTitle">RANK: CYBER ARCHITECT</p>
+
+                <div class="report-grid">
+                    <div class="report-cell">
+                        <div class="r-lbl">FINAL SCORE</div>
+                        <div class="r-val report-score" id="repScore">0</div>
+                    </div>
+                    <div class="report-cell">
+                        <div class="r-lbl">MAX COMBO</div>
+                        <div class="r-val report-combo" id="repCombo">x1</div>
+                    </div>
+                    <div class="report-cell">
+                        <div class="r-lbl">BUGS PURGED</div>
+                        <div class="r-val report-bugs" id="repBugs">0</div>
+                    </div>
+                    <div class="report-cell">
+                        <div class="r-lbl">FILES HIT</div>
+                        <div class="r-val report-files" id="repFiles">0</div>
+                    </div>
+                </div>
+                <div class="modal-btn-group">
+                    <button class="arcade-btn" id="restartBtn" type="button">REBOOT PROTOCOL</button>
+                    <button class="arcade-btn secondary" id="overHomeBtn" type="button">BACK TO HOMEPAGE</button>
+                </div>
+            </div>
+        </main>
+
+        <footer class="bottom-deck">
+            <div class="deck-stats">
+                <div class="deck-cell">
+                    <div class="lbl">MULTIPLIER</div>
+                    <div class="val" id="comboVal">x1</div>
+                </div>
+                <div class="deck-cell">
+                    <div class="lbl">DEBUG LEVEL</div>
+                    <div class="val" id="levelVal">01</div>
+                </div>
+                <div class="deck-cell">
+                    <div class="lbl">PURGED</div>
+                    <div class="val" id="purgedVal">00</div>
+                </div>
+            </div>
+            <div class="terminal-ticker" id="terminalTicker">DEBUG: System standing by...</div>
+        </footer>
+    </div>
+
+    <audio id="backgroundMusic" src="assets/Retro_BGMusic.mp3" loop preload="auto"></audio>
+    <div class="plus-reticle" id="plusReticle" aria-hidden="true"></div>
+
+    <script src="js/config.js"></script>
+    <script src="js/Sprites.js"></script>
+    <script src="js/HighScoreStore.js"></script>
+    <script src="js/GameState.js"></script>
+    <script src="js/AudioManager.js"></script>
+    <script src="js/Effects.js"></script>
+    <script src="js/PWAManager.js"></script>
+    <script src="js/Reticle.js"></script>
+    <script src="js/Bay.js"></script>
+    <script src="js/BayGrid.js"></script>
+    <script src="js/Spawner.js"></script>
+    <script src="js/HUD.js"></script>
+    <script src="js/Screens.js"></script>
+    <script src="js/Game.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
